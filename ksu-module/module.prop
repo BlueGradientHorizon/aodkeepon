@@ -1,0 +1,6 @@
+id=aodkeepon
+name=AOD KeepOn
+version=1.0
+versionCode=1
+author=BlueGradientHorizon
+description=Installs the aodkeepon LSPosed module APK automatically on boot and disables the Android 17 AOD brightness feature flags in device_features. After reboot, enable the module in LSPosed (scopes: system and com.android.systemui) and reboot again to apply the hooks.
