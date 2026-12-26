@@ -166,15 +166,15 @@ Overridable variables: `APKTOOL`, `KEYSTORE`, `KEY_ALIAS`, `KEY_PASS`. The inclu
 
 ### 3.3 Install and update on the device (KernelSU module)
 
-The recommended path is the ready-to-install KernelSU module `dist/aodkeepon.zip`; no ADB or shell commands are needed:
+The recommended path is the ready-to-install KernelSU module `aodkeepon.zip` from the GitHub Releases page (or the prebuilt `dist/aodkeepon.zip` in this repository); no ADB or shell commands are needed:
 
-- Open the KernelSU manager, go to Modules, install `dist/aodkeepon.zip`, and confirm installation.
+- Download `aodkeepon.zip` from the latest GitHub release and open the KernelSU manager, go to Modules, install the zip, and confirm installation.
 - The module's install script (`customize.sh`) sets file permissions and prints an all-caps reminder to enable the module in LSPosed and reboot again after the first reboot.
 - Reboot the device. Early in boot (`post-fs-data`), the KernelSU module scans the standard `device_features` directories (`/product`, `/system_ext`, `/system`, `/vendor`, `/odm`, `/my_product`, `/cust`) for XML files containing `support_special_localized_aod_brightness` or `is_aod_normal_brightness` set to `true`, writes a patched copy with both flags set to `false` under `/data/adb/aodkeepon/features/`, and bind-mounts it over the original XML before the framework reads it (log: `/data/adb/aodkeepon/features.log`). This works with any device/ROM naming of the XML files instead of relying on hard-coded `marble.xml`/`marblein.xml`. Then `service.sh` waits for Android to finish booting, compares the sha256 of the bundled `files/aodkeepon.apk` with the installed package `com.magicporter.aodkeepon`, and installs or updates it with `pm install -r` (log: `/data/adb/aodkeepon/install.log`). The service does not modify the LSPosed database.
 - Open the LSPosed manager, enable the `aodkeepon` module, and select scopes `system` and `com.android.systemui` (`System Framework` and `System UI`). Enabling the module is intentionally left to the user.
 - Reboot again. Hooks are applied during that boot.
 
-To update the module later, install a newer `dist/aodkeepon.zip` in the KernelSU manager and reboot: `service.sh` detects the changed APK hash and reinstalls the package automatically; then reboot again after enabling/updating in LSPosed if needed.
+To update the module later, install a newer `aodkeepon.zip` release in the KernelSU manager and reboot: `service.sh` detects the changed APK hash and reinstalls the package automatically; then reboot again after enabling/updating in LSPosed if needed.
 
 For development/debugging, the APK can also be installed and the LSPosed database configured directly from ADB with the included helper:
 
